@@ -1,6 +1,13 @@
+#fastfetch
+/config/fastfetch/config.jsonc
+
 # Matugen generated files
-.config/kitty/matugen.conf
 .config/niri/matugen.kdl
-.config/noctalia/colors.json
+.config/kitty/matugen.conf
 .config/noctalia/colorschemes/matugen/matugen.json
+.config/noctalia/colors.json
+.config/btop/themes/matugen.theme
 .config/rmpc/matugen.ron
+.config/cava/themes/matugen
+.config/gtk-3.0/colors.css
+.config/gtk-4.0/colors.css
