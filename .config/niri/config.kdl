@@ -8,10 +8,8 @@ input {
 	    repeat-delay 300 
 
         xkb {
-
             // layout "us,ru"
             // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-
         }
 
         numlock
@@ -50,20 +48,13 @@ input {
     focus-follows-mouse max-scroll-amount="75%"
 }
 
-// The built-in laptop monitor is usually called "eDP-1".
-// Remember to uncomment the node by removing "/-"!
-output "eDP-1" {
+output "eDP-1" { // niri msg outputs
     // off
-
-
     // The format is "<width>x<height>" or "<width>x<height>@<refresh rate>".
-    mode "1366x768@59.999"
-    //mode "1920x1080@59.999"
-
+    //mode "1366x768@59.999"
+    mode "1920x1080@59.999"
     scale 1
-
     transform "normal"
-
     // This affects directional monitor actions like "focus-monitor-left", and cursor movement.
     position x=1280 y=0
 }
@@ -146,13 +137,15 @@ layout {
 }
 
 
-// spawn-sh-at-startup "qs -c noctalia-shell"
+spawn-sh-at-startup "qs -c noctalia-shell" // Spawn noctalia-shell
 
-spawn-sh-at-startup "systemctl --user start noctalia.service"
-spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-spawn-sh-at-startup "awww-daemon"
-spawn-sh-at-startup "~/.config/niri/scripts/swayidle.sh"
+spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1" // Policy kit
 
+spawn-sh-at-startup "awww-daemon" // Wallpaper
+
+spawn-sh-at-startup "~/.config/niri/scripts/swayidle.sh" // Swayidle script
+
+// clipboard stuff
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
 
@@ -162,7 +155,7 @@ spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
 
 hotkey-overlay {
     
-	skip-at-startup
+//  skip-at-startup
 
 }
 
@@ -189,18 +182,13 @@ window-rule {
     match app-id="musicpresence"
     match app-id="pavucontrol"
     match app-id="org.kde.kcalc"   
-    match app-id="MEGAsync"   
+      
     open-floating true
 }
 
 window-rule {
-//	match app-id="helium"
-//	match app-id="org.gnome.Nautilus"
-//	match app-id="discord"
-//	match app-id="org.kde.kdenlive"
-	match app-id=""
-
-	open-maximized true
+    //match app-id=""
+	//open-maximized true
 
 }
 
@@ -214,9 +202,10 @@ window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
     match app-id="whatsdesk"
-    //match app-id="discord"
+    match app-id="discord"
     match app-id="helium"
     match app-id="librewolf"
+    match app-id="Firefox"
 
 
     //block-out-from "screen-capture"
@@ -440,5 +429,5 @@ binds {
     Mod+Shift+P { power-off-monitors; }
 }
 
-include "./matugen.kdl"
+//include "./matugen.kdl"
 
