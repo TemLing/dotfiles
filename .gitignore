@@ -1,5 +1,5 @@
 #fastfetch
-/config/fastfetch/config.jsonc
+.config/fastfetch/config.jsonc
 
 # Matugen generated files
 .config/niri/matugen.kdl
