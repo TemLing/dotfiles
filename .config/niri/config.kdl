@@ -440,5 +440,5 @@ binds {
     Mod+Shift+P { power-off-monitors; }
 }
 
-include "./matugen.kdl"
+include "matugen.kdl"
 
