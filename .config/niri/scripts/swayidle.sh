@@ -5,5 +5,5 @@ swayidle -w \
     resume 'brightnessctl -r' \
     timeout 600 'niri msg action power-off-monitors' \
     resume 'niri msg action power-on-monitors' \
-    timeout 900 'swaylock -f' \
-    before-sleep 'swaylock -f'
+    timeout 900 'hyprlock' \
+    before-sleep 'hyprlock'

@@ -180,6 +180,14 @@ animations {
     }
 }
 
+layer-rule {
+    match namespace="^noctalia"
+
+    background-effect {
+        blur false
+    }
+}
+
 
 window-rule {
     // You can get away with just app-id="wezterm" if you want.
@@ -198,14 +206,22 @@ window-rule {
 
 window-rule {
 
-	//open-maximized true
+	open-maximized true
+    //open-maximized-to-edges true
+
+}
+window-rule {
+
+    match app-id="helium"
     open-maximized-to-edges true
 
 }
-
 window-rule {
-	match app-id="kitty"
-	open-maximized-to-edges false
+    
+    match app-id="kitty"
+	open-maximized false
+    //open-maximized-to-edges true
+
 }
 
 // (This example rule is commented out with a "/-" in front.)
@@ -243,7 +259,7 @@ binds {
     Ctrl+Alt+T {spawn "kitty";}
     
     Alt+Space hotkey-overlay-title="Run an Application: Rofi" { spawn-sh "rofi -show drun -theme ~/.config/rofi/themes/modern-app-launcher.rasi"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
     
     Alt+W hotkey-overlay-title="Pick wallpaper: awww+Rofi" { spawn "~/.config/niri/scripts/wallpaper-changer.sh"; }
     Alt+Shift+W {spawn-sh "~/.config/niri/scripts/wallpaper-changer-matugen.sh";}
@@ -252,7 +268,9 @@ binds {
     Alt+C {spawn-sh "~/.config/niri/scripts/config-editor.sh";}
     Alt+V { spawn-sh "~/.config/niri/scripts/clipboard.sh";}
 
-    Mod+E hotkey-overlay-title="Open file manager: nautilus" {spawn "nautilus";}
+    Mod+E hotkey-overlay-title="Open file manager: Thunar" {spawn "Thunar";}
+    Mod+Ctrl+E hotkey-overlay-title="Open file manager: nautilus" {spawn "nautilus";}
+    Mod+B hotkey-overlay-title="Open Browser: Librewolf" {spawn "librewolf";}
 
 
     Super+Alt+e allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
@@ -262,7 +280,11 @@ binds {
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+//    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    Mod+XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05+"; }
+    Mod+XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05-"; }
+    Mod+XF86AudioMute         allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    
 
     XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
