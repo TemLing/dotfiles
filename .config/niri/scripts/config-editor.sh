@@ -2,24 +2,26 @@
 
 term="kitty"
 option=$(
-	printf "%s\n"\
-	"niri"\
-	"kitty"\
-	"matugen"\
-	"mpd"\
-	"rmpc"| 
-	rofi -dmenu -p "Edit" 
+    printf "%s\n" \
+        "niri" \
+        "kitty" \
+        "matugen" \
+        "fastfetch" \
+        "mpd" \
+        "rmpc" |
+        rofi -dmenu -p "Edit" -theme ~/.config/rofi/themes/modern-config-edit.rasi
 )
 
-
 case "$option" in
-	"niri") "$term" --hold -e nvim "$HOME/.config/niri/config.kdl" ;;
+"niri") "$term" --hold -e nvim "$HOME/.config/niri/config.kdl" ;;
 
-	"kitty") "$term" --hold -e nvim "$HOME/.config/kitty/kitty.conf" ;;
+"kitty") "$term" --hold -e nvim "$HOME/.config/kitty/kitty.conf" ;;
 
-	"matugen") "$term" --hold -e nvim "$HOME/.config/matugen/config.toml" ;;
+"matugen") "$term" --hold -e nvim "$HOME/.config/matugen/config.toml" ;;
 
-	"mpd") "$term" --hold -e nvim "$HOME/.config/mpd/mpd.conf" ;;
+"fastfetch") "$term" --hold -e nvim "$HOME/.config/fastfetch/config.jsonc" ;;
 
-	"rmpc") "$term" --hold -e nvim "$HOME/.config/rmpc/config.ron" ;;
+"mpd") "$term" --hold -e nvim "$HOME/.config/mpd/mpd.conf" ;;
+
+"rmpc") "$term" --hold -e nvim "$HOME/.config/rmpc/config.ron" ;;
 esac

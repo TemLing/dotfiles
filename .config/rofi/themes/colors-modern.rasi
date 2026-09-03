@@ -1,0 +1,9 @@
+* {
+    bg: #121212;
+    bg-alt: #212121;
+    fg: #e5ffff;
+    fg-alt: #97c4c4;
+    selected:  #ffffffff;
+    selected-fg: #000000;
+    border:    #affff3;
+}

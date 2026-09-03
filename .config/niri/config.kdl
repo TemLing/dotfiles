@@ -1,6 +1,8 @@
-// "/-" comments out the following node.
-
 prefer-no-csd
+
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
+}
 
 input {
     keyboard {
@@ -47,7 +49,7 @@ input {
     // warp-mouse-to-focus
 
     // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
-    focus-follows-mouse max-scroll-amount="75%"
+    focus-follows-mouse max-scroll-amount="25%"
 }
 
 cursor {
@@ -76,7 +78,8 @@ output "eDP-1" {
 }
 
 layout {
-    gaps 5
+    gaps 7
+
 
     // - "never", default behavior, focusing an off-screen column will keep at the left
     // - "always", the focused column will always be centered.
@@ -143,17 +146,19 @@ layout {
     }
 
     struts {
+        top -3
     }
 }
 
 
 // spawn-sh-at-startup "qs -c noctalia-shell"
+//spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+//spawn-sh-at-startup "awww-daemon"
+//spawn-sh-at-startup "~/.config/niri/scripts/swayidle.sh"
 
 spawn-sh-at-startup "systemctl --user start noctalia.service"
-spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-spawn-sh-at-startup "awww-daemon"
-spawn-sh-at-startup "~/.config/niri/scripts/swayidle.sh"
 spawn-sh-at-startup "sleep 3 && megasync"
+spawn-sh-at-startup "musicpresence"
 
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
@@ -180,15 +185,29 @@ animations {
         spring damping-ratio=1.0 stiffness=350 epsilon=0.0001
     }
 }
-
+/*
 layer-rule {
+
     match namespace="^noctalia"
 
     background-effect {
         blur false
     }
 }
+*/  
+layer-rule {
+   match namespace="^noctalia-backdrop*" //blur wallpaper on overview for noctalia-shell, enable "Overview wallpaper" in the settings
+   place-within-backdrop true
+   }
 
+   // Noctalia: blur everwhere without xray for better look //
+   layer-rule {
+   match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+   background-effect {
+   xray false
+   blur false
+   }
+   }
 
 window-rule {
     // You can get away with just app-id="wezterm" if you want.
@@ -233,6 +252,7 @@ window-rule {
     match app-id="discord"
     match app-id="helium"
     match app-id="librewolf"
+    match app-id="brave"
 
     block-out-from "screencast"
     //block-out-from "screen-capture"
@@ -242,12 +262,12 @@ window-rule {
 // Make inactive windows semitransparent.
 window-rule {
     match is-active=false
-    opacity 0.95
+    opacity 0.85
 }
 
 // (This example rule is commented out with a "/-" in front.)
 window-rule {
-    geometry-corner-radius 8
+    geometry-corner-radius 0
     clip-to-geometry true
 }
 
@@ -257,24 +277,30 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Ctrl+Alt+T {spawn "kitty";}
+    Alt+T {spawn "kitty";}
     
-    Alt+Space hotkey-overlay-title="Run an Application: Rofi" { spawn-sh "rofi -show drun -theme ~/.config/rofi/themes/modern-app-launcher.rasi"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    //Alt+Space hotkey-overlay-title="Run an Application: Rofi" { spawn-sh "rofi -show drun -theme ~/.config/rofi/themes/modern-app-launcher.rasi"; }
+    Alt+Space {spawn-sh "noctalia msg panel-toggle launcher";}
+    //Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: Noctalia Lock" { spawn-sh "noctalia msg session lock"; }
     
-    Alt+W hotkey-overlay-title="Pick wallpaper: awww+Rofi" { spawn "~/.config/niri/scripts/wallpaper-changer.sh"; }
-    Alt+Shift+W {spawn-sh "~/.config/niri/scripts/wallpaper-changer-matugen.sh";}
-    Ctrl+P {spawn-sh "~/.config/niri/scripts/mpc/playnext.sh";}
+//    Alt+W hotkey-overlay-title="Pick wallpaper: awww+Rofi" { spawn "~/.config/niri/scripts/wallpaper-changer.sh"; }
+    Alt+W hotkey-overlay-title="Pick wallpaper: noctalia" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Alt+Shift+W {spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser";}
+//    Alt+Shift+W {spawn-sh "~/.config/niri/scripts/wallpaper-changer-matugen.sh";}
+
+    Alt+N {spawn-sh "~/.config/niri/scripts/mpc/playnext.sh";}
+    Alt+Q {spawn-sh "~/.config/niri/scripts/mpc/queue.sh";}
 
     Alt+C {spawn-sh "~/.config/niri/scripts/config-editor.sh";}
-    Alt+V { spawn-sh "~/.config/niri/scripts/clipboard.sh";}
+//    Alt+V { spawn-sh "~/.config/niri/scripts/clipboard.sh";}
+    Alt+V { spawn-sh "noctalia msg panel-toggle clipboard";}
 
-    Mod+E hotkey-overlay-title="Open file manager: Thunar" {spawn "Thunar";}
-    Mod+Ctrl+E hotkey-overlay-title="Open file manager: nautilus" {spawn "nautilus";}
+    Mod+E hotkey-overlay-title="Open file manager: nautilus" {spawn "nautilus";}
+    Mod+Ctrl+E hotkey-overlay-title="Open file manager: Thunar" {spawn "Thunar";}
     Mod+B hotkey-overlay-title="Open Browser: Librewolf" {spawn "librewolf";}
 
-
-    Super+Alt+e allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+//  Super+Alt+e allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
     // The allow-when-locked=true property makes them work even when the session is locked.
     // "-l 1.0" limits the volume to 100%.
@@ -285,7 +311,7 @@ binds {
     Shift+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01-"; }
 
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-//    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
     Mod+XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05+"; }
     Mod+XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05-"; }
     Mod+XF86AudioMute         allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
@@ -463,11 +489,13 @@ binds {
     // The allow-inhibiting=false property can be applied to other binds as well,
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
-    Mod+Shift+E { spawn "wlogout"; }
-    Ctrl+Alt+Delete { spawn "wlogout"; }
+    Mod+Shift+E { spawn-sh "noctalia msg panel-toggle session";}
+    Ctrl+Alt+Delete { spawn-sh "noctalia msg panel-toggle session"; }
 
     Mod+Shift+P { power-off-monitors; }
 }
 
-include "matugen.kdl"
+//include "matugen.kdl"
 
+
+include "noctalia.kdl"

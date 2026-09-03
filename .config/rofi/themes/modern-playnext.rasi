@@ -1,12 +1,6 @@
-* {
-    bg: #121212;
-    bg-alt: #212121;
-    fg: #e5ffff;
-    fg-alt: #97c4c4;
-    selected: #ffffffff;
-    selected-fg: #000000;
-    border: #affff3;
+@import "noctalia.rasi"
 
+* {
     background-color: transparent;
     text-color: @fg;
     font: "JetBrainsMonoNL Nerd Font Propo 11";
@@ -37,7 +31,7 @@ mainbox {
 inputbar {
     background-color: @bg-alt;
     text-color: @fg;
-    border-radius: 4px;
+    border-radius: 0px;
     padding: 8px 10px;
 
     children: [prompt, entry];
@@ -50,6 +44,7 @@ prompt {
     background-color: transparent;
     text-color: @fg;
     padding: 0 8px 0 0;
+    border-radius: 0;
 }
 
 entry {
@@ -72,15 +67,15 @@ listview {
 }
 
 element {
-    border-radius: 5px;
+    border-radius: 0px;
     padding: 6px 10px;
 }
 
 element selected {
-    background-color: #c2ffff10;
+    background-color: @accent;
 }
 
 element-text selected {
-    text-color: #7cf8ff;
+    text-color: @accent-fg;
 }
 

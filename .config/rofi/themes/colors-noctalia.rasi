@@ -1,0 +1,11 @@
+@import "~/.config/rofi/noctalia.rasi"
+
+* {
+    bg: @surface;
+    bg-alt: @surface-container;
+    fg: @on-surface;
+    fg-alt: @on-surface-variant;
+    selected: @tertiary;
+    selected-fg: @on-primary;
+    border: @primary-fixed;
+}

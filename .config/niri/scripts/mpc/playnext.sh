@@ -2,9 +2,9 @@
 
 song=$(
     mpc listall | rofi -dmenu -theme ~/.config/rofi/themes/modern-playnext.rasi -i \
-        -matching fuzzy \
+        \
         -sort \
-        -p "Play Next"
+        -p "Play Next" #-matching fuzzy \
 )
 
 [[ -n "$song" ]] && mpc insert "$song"
