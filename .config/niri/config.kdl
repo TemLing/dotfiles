@@ -25,7 +25,7 @@ input {
         // dwt
         // dwtp
         natural-scroll
-        // accel-speed 0.2
+         accel-speed 0.4 
          accel-profile "flat"
         // scroll-method "two-finger"
     }
@@ -157,8 +157,8 @@ layout {
 //spawn-sh-at-startup "~/.config/niri/scripts/swayidle.sh"
 
 spawn-sh-at-startup "systemctl --user start noctalia.service"
-spawn-sh-at-startup "sleep 3 && megasync"
-spawn-sh-at-startup "musicpresence"
+spawn-sh-at-startup "megasync"
+spawn-sh-at-startup "musicpresence.AppImage"
 
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
@@ -277,7 +277,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Alt+T {spawn "kitty";}
+    Mod+T {spawn "kitty";}
     
     //Alt+Space hotkey-overlay-title="Run an Application: Rofi" { spawn-sh "rofi -show drun -theme ~/.config/rofi/themes/modern-app-launcher.rasi"; }
     Alt+Space {spawn-sh "noctalia msg panel-toggle launcher";}
