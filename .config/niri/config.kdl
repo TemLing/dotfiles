@@ -241,12 +241,6 @@ window-rule {
 
 }
 window-rule {
-
-    match app-id="helium"
-    open-maximized-to-edges true
-
-}
-window-rule {
     
     match app-id="kitty"
 	open-maximized false
@@ -258,10 +252,11 @@ window-rule {
 window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
-    match app-id="whatsdesk"
+    match app-id="zapzap"
     match app-id="discord"
-    match app-id="helium"
     match app-id="librewolf"
+    match app-id="zen"
+    match app-id="helium"
     match app-id="brave"
 
     block-out-from "screencast"
