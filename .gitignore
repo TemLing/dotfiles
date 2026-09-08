@@ -1,3 +1,6 @@
+#MPD
+.config/mpd/database
+
 #fastfetch
 /config/fastfetch/config.jsonc
 
