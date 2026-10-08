@@ -13,7 +13,6 @@ input {
 
             // layout "us,ru"
             // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-
         }
 
         numlock
@@ -105,7 +104,7 @@ layout {
     focus-ring {
         // off
 
-        width 1.7
+        width 1.5
         active-color "#7fc8ff"
         inactive-color "#505050"
 
@@ -145,6 +144,26 @@ layout {
         color "#0007"
     }
 
+    tab-indicator {
+        on
+
+        hide-when-single-tab
+        place-within-column
+
+        gap 5
+        width 4
+        length total-proportion=0.7
+
+        position "top"
+
+        gaps-between-tabs 3
+        corner-radius 3
+
+        // active-color "#7fc8ff"
+        // inactive-color "#505050"
+        // urgent-color "#9b0000"
+    }
+
     struts {
         top -3
     }
@@ -157,7 +176,7 @@ layout {
 //spawn-sh-at-startup "~/.config/niri/scripts/swayidle.sh"
 
 spawn-sh-at-startup "systemctl --user start noctalia.service"
-spawn-sh-at-startup "megasync"
+spawn-sh-at-startup "sleep 2; megasync"
 spawn-sh-at-startup "musicpresence.AppImage"
 
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
@@ -184,6 +203,11 @@ animations {
      workspace-switch {
         spring damping-ratio=1.0 stiffness=350 epsilon=0.0001
     }
+    window-open {
+ curve "cubic-bezier" 0.42 0.0 0.58 1.0 ;
+        duration-ms 210
+    }
+    window-close { curve "cubic-bezier" 0.093 0.957 0.0 0.328; }
 }
 /*
 layer-rule {
@@ -200,7 +224,7 @@ layer-rule {
 layer-rule {
    match namespace="^noctalia-backdrop*" //blur wallpaper on overview for noctalia-shell, enable "Overview wallpaper" in the settings
    place-within-backdrop true
-   }
+}
 
    // Noctalia: blur everwhere without xray for better look //
    layer-rule {
@@ -208,8 +232,8 @@ layer-rule {
    background-effect {
    xray false
    //blur false
-   }
-   }
+    }
+}
 
 layer-rule {
     match namespace="^noctalia-bar-Top-bar$"
@@ -221,16 +245,19 @@ layer-rule {
 
 window-rule {
     // You can get away with just app-id="wezterm" if you want.
-    match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    default-column-width {}
+    match app-id=r"^org\.wezfurlong\.wezterm$"
+    default-column-width {
+    }
 }
 
-window-rule {   
-    match app-id=r#"librewolf$"# title="^Picture-in-Picture$"
+window-rule {
+   
+    match app-id=r"librewolf$" title="^Picture-in-Picture$"
     match app-id="musicpresence"
     match app-id="pavucontrol"
-    match app-id="org.kde.kcalc"   
-    match app-id="MEGAsync"   
+    match app-id="org.kde.kcalc"
+    match app-id="MEGAsync"
+    match app-id="featherpad"
     open-floating true
 }
 
@@ -238,20 +265,18 @@ window-rule {
 
 	open-maximized true
     //open-maximized-to-edges true
-
 }
 window-rule {
     
     match app-id="kitty"
 	open-maximized false
     //open-maximized-to-edges true
-
 }
 
 // (This example rule is commented out with a "/-" in front.)
 window-rule {
-    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
-    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+    match app-id=r"^org\.keepassxc\.KeePassXC$"
+    match app-id=r"^org\.gnome\.World\.Secrets$"
     match app-id="zapzap"
     match app-id="discord"
     match app-id="librewolf"
@@ -261,18 +286,17 @@ window-rule {
 
     block-out-from "screencast"
     //block-out-from "screen-capture"
-
 }
 
 // Make inactive windows semitransparent.
 window-rule {
     match is-active=false
-    opacity 0.85
+    opacity 0.88
 }
 
 // (This example rule is commented out with a "/-" in front.)
 window-rule {
-    geometry-corner-radius 0
+    geometry-corner-radius 3
     clip-to-geometry true
 }
 
@@ -282,28 +306,29 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+T {spawn "kitty";}
+    Mod+T { spawn "kitty"; }
     
     //Alt+Space hotkey-overlay-title="Run an Application: Rofi" { spawn-sh "rofi -show drun -theme ~/.config/rofi/themes/modern-app-launcher.rasi"; }
-    Alt+Space {spawn-sh "noctalia msg panel-toggle launcher";}
+    Alt+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
     //Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: Noctalia Lock" { spawn-sh "noctalia msg session lock"; }
     
 //    Alt+W hotkey-overlay-title="Pick wallpaper: awww+Rofi" { spawn "~/.config/niri/scripts/wallpaper-changer.sh"; }
     Alt+W hotkey-overlay-title="Pick wallpaper: noctalia" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
-    Alt+Shift+W {spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser";}
+    Alt+Shift+W { spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser"; }
 //    Alt+Shift+W {spawn-sh "~/.config/niri/scripts/wallpaper-changer-matugen.sh";}
 
-    Alt+N {spawn-sh "~/.config/niri/scripts/mpc/playnext.sh";}
-    Alt+Q {spawn-sh "~/.config/niri/scripts/mpc/queue.sh";}
+    Mod+Alt+N { spawn-sh "~/.config/niri/scripts/mpc/playnext.sh"; }
+    Mod+Alt+Q { spawn-sh "~/.config/niri/scripts/mpc/queue.sh"; }
 
-    Alt+C {spawn-sh "~/.config/niri/scripts/config-editor.sh";}
+    Mod+Alt+C { spawn-sh "~/.config/niri/scripts/config-editor.sh"; }
 //    Alt+V { spawn-sh "~/.config/niri/scripts/clipboard.sh";}
-    Alt+V { spawn-sh "noctalia msg panel-toggle clipboard";}
+    Alt+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
 
-    Mod+E hotkey-overlay-title="Open file manager: nautilus" {spawn "nautilus";}
-    Mod+Ctrl+E hotkey-overlay-title="Open file manager: Thunar" {spawn "Thunar";}
-    Mod+B hotkey-overlay-title="Open Browser: Librewolf" {spawn "librewolf";}
+    Mod+E hotkey-overlay-title="Open file manager: nautilus" { spawn "nautilus"; }
+    Mod+Ctrl+E hotkey-overlay-title="Open file manager: Thunar" { spawn "Thunar"; }
+    Mod+B hotkey-overlay-title="Open Browser: Librewolf" { spawn "librewolf"; }
+    Mod+Alt+O hotkey-overlay-title="Open Note App: Obsidian" { spawn "obsidian"; }
 
 //  Super+Alt+e allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
@@ -315,17 +340,17 @@ binds {
     Shift+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01+ -l 1.0"; }
     Shift+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01-"; }
 
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
-    Mod+XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05+"; }
-    Mod+XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05-"; }
-    Mod+XF86AudioMute         allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    Mod+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05+"; }
+    Mod+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 0.05-"; }
+    Mod+XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
     
 
-    XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
-    XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
-    XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
-    XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+    XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
 
     // You can use regular spawn with multiple arguments too (to avoid going through "sh"),
     // but you need to manually put each argument in separate "" quotes.
@@ -400,10 +425,10 @@ binds {
     Mod+Shift+U         { move-workspace-down; }
     Mod+Shift+I         { move-workspace-up; }
 
-    Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
-    Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
     Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
-    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+    Mod+Ctrl+WheelScrollUp cooldown-ms=150 { move-column-to-workspace-up; }
 
     Mod+WheelScrollRight      { focus-column-right; }
     Mod+WheelScrollLeft       { focus-column-left; }
@@ -494,7 +519,7 @@ binds {
     // The allow-inhibiting=false property can be applied to other binds as well,
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
-    Mod+Shift+E { spawn-sh "noctalia msg panel-toggle session";}
+    Mod+Shift+E { spawn-sh "noctalia msg panel-toggle session"; }
     Ctrl+Alt+Delete { spawn-sh "noctalia msg panel-toggle session"; }
 
     Mod+Shift+P { power-off-monitors; }
@@ -502,5 +527,12 @@ binds {
 
 //include "matugen.kdl"
 
-
 include "noctalia.kdl"
+
+
+
+
+
+
+
+
