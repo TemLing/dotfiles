@@ -1,5 +1,13 @@
 prefer-no-csd
 
+output "HDMI-A-1" {
+    mode "1920x1080@60.000"
+
+    scale 1.0
+
+    transform "normal"
+    position x=252 y=-83
+}
 environment {
     QT_QPA_PLATFORMTHEME "qt6ct"
 }
@@ -73,7 +81,7 @@ output "eDP-1" {
     transform "normal"
 
     // This affects directional monitor actions like "focus-monitor-left", and cursor movement.
-    position x=1280 y=0
+    position x=2172 y=0
 }
 
 layout {
@@ -205,6 +213,7 @@ animations {
     }
     window-open {
  curve "cubic-bezier" 0.42 0.0 0.58 1.0 ;
+
         duration-ms 210
     }
     window-close { curve "cubic-bezier" 0.093 0.957 0.0 0.328; }
@@ -269,7 +278,7 @@ window-rule {
 window-rule {
     
     match app-id="kitty"
-	open-maximized false
+	  open-maximized false
     //open-maximized-to-edges true
 }
 

@@ -4,6 +4,7 @@ term="kitty"
 option=$(
     printf "%s\n" \
         "niri" \
+        "mango" \
         "kitty" \
         "matugen" \
         "fastfetch" \
@@ -14,6 +15,8 @@ option=$(
 
 case "$option" in
 "niri") "$term" --hold -e nvim "$HOME/.config/niri/config.kdl" ;;
+
+"mango") "$term" --hold -e nvim "$HOME/.config/mango/config.conf" ;;
 
 "kitty") "$term" --hold -e nvim "$HOME/.config/kitty/kitty.conf" ;;
 

@@ -2,6 +2,10 @@
 input_path = "~/.config/noctalia/templates/niri/niri.kdl"
 output_path = "~/.config/niri/noctalia.kdl"
 
+[theme.templates.user.mango]
+input_path = "~/.config/noctalia/templates/mango/mango.conf"
+output_path = "~/.config/mango/noctalia.conf"
+
 [theme.templates.user.rmpc]
 input_path = "~/.config/noctalia/templates/rmpc/rmpc.ron"
 output_path = "~/.config/rmpc/noctalia.ron"
