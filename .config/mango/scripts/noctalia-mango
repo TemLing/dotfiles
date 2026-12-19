@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+export NOCTALIA_CONFIG_HOME="$HOME/.config/noctalia-mango"
+export NOCTALIA_STATE_HOME="$HOME/.local/state/noctalia-mango"
+
+exec /usr/bin/noctalia
