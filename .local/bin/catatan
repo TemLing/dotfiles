@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# catatan.sh — Named scratchpad: buka catatan.md di Obsidian vault dengan nvim.
+set -euo pipefail
+
+VAULT_DIR="/home/mrtuan/Obsidian/My Vault ku/+"
+
+# Tampilkan menu pilihan
+echo "=== Catatan Menu ==="
+echo "1) Buat catatan baru"
+echo "2) Buka vault di nvim"
+echo "=================="
+read -rp "Pilih opsi [1/2]: " PILIHAN
+
+case "$PILIHAN" in
+    1)
+        # Prompt user untuk memberi nama file baru
+        echo "Masukkan nama catatan: "
+        read -r FILE
+
+        # Default ke catatan.md jika kosong
+        if [ -z "$FILE" ]; then
+            FILE="catatan.md"
+        fi
+
+        # Pastikan ekstensi .md
+        case "$FILE" in
+            *.md) ;;
+            *) FILE="${FILE}.md" ;;
+        esac
+
+        cd "$VAULT_DIR"
+        touch "$FILE"
+        exec nvim "$FILE"
+        ;;
+    2)
+        # Buka vault directory di nvim
+        cd "$VAULT_DIR"
+        exec nvim .
+        ;;
+    *)
+        echo "Keluar."
+        exit 0
+        ;;
+esac
