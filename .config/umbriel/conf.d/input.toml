@@ -1,0 +1,23 @@
+[input.keyboard]
+layout = ""
+variant = ""
+options = ""
+model = ""
+repeat_rate = 50
+repeat_delay = 300
+numlock_toggle = true
+track_layout = "global"
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+left_handed = false
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.5
+hover_raises = true
+
+# [input.touch]
+# enabled = true
+# map_to_output = "eDP-1"
