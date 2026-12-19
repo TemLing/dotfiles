@@ -32,6 +32,13 @@
 .config/umbriel/conf.d/outputs.toml
 .config/umbriel/*.bak
 
+# Mango generated files
+.config/mango/noctalia.conf
+.config/mango/noctalia-mango.conf
+.config/mango/monitors.conf
+.config/mango/config.conf.bak*
+.config/mango/themes/rofi/
+
 # Noctalia generated themes
 .config/yazi/flavors/noctalia.yazi/
 .config/zed/themes/noctalia.json
