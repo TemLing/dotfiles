@@ -1,0 +1,15 @@
+[[scratchpad]]
+name = "void"
+
+[[scratchpad]]
+name = "opencode-scratch"
+spawn_when_empty = "kitty --title opencode-scratch fish --login --command opencode"
+
+[[scratchpad]]
+name = "obsidian-scratch"
+spawn_when_empty = "kitty --title obsidian-scratch fish --login --command catatan"
+
+[[window_rule]]
+match.title = "^opencode-scratch$"
+default_scratchpad = "opencode-scratch"
+default_floating_size_px = { width = 890, height = 600 }

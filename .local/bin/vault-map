@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""vault-map: snapshot struktur + kesehatan tautan vault Obsidian.
+
+Hanya membaca note, hanya menulis satu file hasil generate.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import datetime
+import os
+import pathlib
+import re
+import sys
+
+DEFAULT_VAULT = "/home/mrtuan/Obsidian/My Vault ku"
+DEFAULT_OUT = "Peta/Vault Map.md"
+SKIP_DIRS = {".obsidian", ".trash", "copilot", "Templates"}
+COUNT_ONLY = {"02 Calendar/Daily Notes"}
+MAX_LIST = 30
+
+WIKILINK = re.compile(r"(!?)\[\[([^\]\n]+)\]\]")
+PROP_LINE = re.compile(r"^([A-Za-z_][\w \-]*):[ \t]*(.*)$")
+
+
+def split_frontmatter(text: str) -> tuple[str, str]:
+    if not text.startswith("---"):
+        return "", text
+    m = re.match(r"^---\r?\n(.*?)\r?\n---[ \t]*\r?\n?", text, re.S)
+    if not m:
+        return "", text
+    return m.group(1), text[m.end():]
+
+
+def parse_props(fm: str) -> dict[str, list[str]]:
+    """Top-level key -> daftar baris mentah (termasuk item list)."""
+    props: dict[str, list[str]] = {}
+    current: str | None = None
+    for line in fm.splitlines():
+        m = PROP_LINE.match(line)
+        if m:
+            current = m.group(1).strip()
+            props.setdefault(current, [])
+            if m.group(2).strip():
+                props[current].append(m.group(2).strip())
+        elif current and line.strip():
+            props[current].append(line.strip())
+    return props
+
+
+def entry_values(entries: list[str], known: set[str]) -> list[str]:
+    """Ambil nilai: target wikilink, atau teks polos yang menyerupai note."""
+    out: list[str] = []
+    for raw in entries:
+        raw = raw.strip().lstrip("-").strip()
+        if not raw:
+            continue
+        for inner in re.findall(r"\[\[([^\]\n]+)\]\]", raw):
+            name = inner.split("|")[0].split("#")[0].strip()
+            if name:
+                out.append(name)
+        if "[[" in raw:
+            continue
+        for part in re.split(r"[,\[\]]", raw):
+            v = part.strip().strip('"').strip("'").strip()
+            if not v or v.startswith(("http://", "https://")):
+                continue
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+                continue
+            out.append(v)
+    seen, uniq = set(), []
+    for v in out:
+        key = v.lower()
+        if key not in seen:
+            seen.add(key)
+            uniq.append(v)
+    return uniq
+
+
+class Vault:
+    def __init__(self, root: pathlib.Path, out_path: pathlib.Path) -> None:
+        self.root = root
+        self.out_path = out_path
+        self.notes: list[pathlib.Path] = []
+        self.all_files: set[str] = set()
+        self.by_name: dict[str, str] = {}
+        self.by_alias: dict[str, str] = {}
+        self.texts: dict[pathlib.Path, str] = {}
+        self.props: dict[pathlib.Path, dict[str, list[str]]] = {}
+        self._scan()
+
+    def rel(self, p: pathlib.Path) -> str:
+        return p.relative_to(self.root).as_posix()
+
+    def _scan(self) -> None:
+        for path in sorted(self.root.rglob("*")):
+            relp = path.relative_to(self.root)
+            if not path.is_file() or set(relp.parts) & SKIP_DIRS:
+                continue
+            self.all_files.add(relp.as_posix())
+            if path.suffix.lower() != ".md":
+                self.by_name.setdefault(path.name, relp.as_posix())
+                continue
+            if path.resolve() == self.out_path.resolve():
+                # Jangan dipindai (hindari link diri sendiri), tapi tetap bisa ditautkan.
+                self.by_name.setdefault(path.stem, relp.as_posix())
+                continue
+            self.notes.append(path)
+            text = path.read_text(errors="ignore")
+            self.texts[path] = text
+            fm, _ = split_frontmatter(text)
+            self.props[path] = parse_props(fm)
+            self.by_name.setdefault(path.stem, relp.as_posix())
+            for alias in entry_values(self.props[path].get("aliases", []), set()):
+                self.by_alias.setdefault(alias.lower(), relp.as_posix())
+
+    def resolve(self, target: str) -> str | None:
+        t = target.strip()
+        if not t:
+            return None
+        candidates = [t, t + ".md"]
+        for c in candidates:
+            if c in self.all_files:
+                return c
+        key = pathlib.PurePosixPath(t)
+        if key.name in self.by_name:
+            return self.by_name[key.name]
+        if t in self.by_name:
+            return self.by_name[t]
+        if t.lower() in self.by_alias:
+            return self.by_alias[t.lower()]
+        return None
+
+    def links(self, path: pathlib.Path) -> list[tuple[str, bool]]:
+        """(target mentah, adalah_embed) untuk satu note."""
+        found = []
+        for bang, inner in WIKILINK.findall(self.texts[path]):
+            t = inner.split("|")[0].split("#")[0].strip()
+            if t:
+                found.append((t, bool(bang)))
+        return found
+
+
+def is_attachment(target: str) -> bool:
+    return bool(re.search(r"\.(pdf|png|jpe?g|gif|svg|webp|m4a|mp3|mp4|json|canvas|base|excalidraw)$",
+                          target, re.I))
+
+
+def build(root: pathlib.Path, out_path: pathlib.Path) -> tuple[str, dict[str, int]]:
+    v = Vault(root, out_path)
+    folder_counts: collections.Counter[str] = collections.Counter()
+    folder_notes: dict[str, list[str]] = collections.defaultdict(list)
+    incoming: collections.Counter[str] = collections.Counter()
+    broken: collections.Counter[str] = collections.Counter()
+    broken_kind: dict[str, str] = {}
+    embeds = 0
+    total_links = 0
+
+    for path in v.notes:
+        rel = v.rel(path)
+        folder = pathlib.PurePosixPath(rel).parent.as_posix()
+        folder_counts[folder] += 1
+        folder_notes[folder].append(path.stem)
+        for target, is_embed in v.links(path):
+            total_links += 1
+            if is_embed:
+                embeds += 1
+            hit = v.resolve(target)
+            if hit:
+                if not is_embed and hit.endswith(".md") and hit != rel:
+                    incoming[pathlib.PurePosixPath(hit).stem] += 1
+            else:
+                broken[target] += 1
+                broken_kind[target] = "lampiran" if is_attachment(target) else "note"
+
+    kat: collections.Counter[str] = collections.Counter()
+    top: collections.Counter[str] = collections.Counter()
+    other_props: collections.Counter[str] = collections.Counter()
+    for path, props in v.props.items():
+        for key in props:
+            if key not in ("kategori", "topik"):
+                other_props[key] += 1
+        for name in entry_values(props.get("kategori", []), set()):
+            kat[name] += 1
+        for name in entry_values(props.get("topik", []), set()):
+            top[name] += 1
+
+    orphans = [p.stem for p in v.notes
+               if incoming[p.stem] == 0 and not p.stem.startswith("_")]
+
+    L: list[str] = []
+    today = datetime.date.today().isoformat()
+    L += ["---", "generated: true", "generator: vault-map", f"updated: {today}",
+          f"notes: {len(v.notes)}", "tags:", "  - peta", "---", "",
+          "# Vault Map", "",
+          "File ini hasil generate `vault-map`. Jangan disunting manual — perubahan akan",
+          "hilang saat regenerasi. Untuk tampilan hidup, buka [[Overview]].", ""]
+
+    L += ["## Ringkasan", "",
+          f"- Note (di luar: {', '.join(sorted(SKIP_DIRS))}): **{len(v.notes)}**",
+          f"- Wikilink: **{total_links}** (embed: {embeds})",
+          f"- Link putus: **{len(broken)}**",
+          f"- Note yatim (tanpa backlink): **{len(orphans)}**", ""]
+
+    L += ["## Struktur", ""]
+
+    def new_node() -> dict:
+        return {"dirs": {}, "count": 0}
+
+    tree = new_node()
+    for folder, n in folder_counts.items():
+        node = tree
+        for part in ([] if folder == "." else folder.split("/")):
+            node = node["dirs"].setdefault(part, new_node())
+        node["count"] += n
+
+    def subtree_count(node: dict) -> int:
+        return node["count"] + sum(subtree_count(c) for c in node["dirs"].values())
+
+    def walk(node: dict, depth: int) -> None:
+        for name in sorted(node["dirs"]):
+            child = node["dirs"][name]
+            total = subtree_count(child)
+            if total == 0:
+                continue
+            L.append(f"{'  ' * depth}- `{name}/` — {total}")
+            walk(child, depth + 1)
+
+    if tree["count"]:
+        L.append(f"- `(root)/` — {tree['count']}")
+    walk(tree, 0)
+    L.append("")
+
+    L += ["## Skema frontmatter", ""]
+    L.append(f"- `kategori`: {len(kat)} nilai — "
+             + ", ".join(f"{k} ({n})" for k, n in kat.most_common()))
+    L.append(f"- `topik`: {len(top)} nilai — {sum(1 for n in top.values() if n > 1)} dipakai >1x")
+    L.append("- properti lain: " + ", ".join(f"`{k}` ({n})" for k, n in other_props.most_common(10)))
+    L.append("")
+
+    L += ["## Kesehatan tautan", ""]
+    if broken:
+        L.append("Link putus:")
+        for target, n in broken.most_common(15):
+            L.append(f"- `[[{target}]]` — {n}x ({broken_kind[target]})")
+        if len(broken) > 15:
+            L.append(f"- …+{len(broken) - 15} lainnya")
+    else:
+        L.append("Tidak ada link putus.")
+    L.append("")
+    L.append(f"Yatim: {len(orphans)} note. Contoh: "
+             + ", ".join(f"`{o}`" for o in orphans[:10]) + (" …" if len(orphans) > 10 else ""))
+    L.append("")
+
+    L += ["## Daftar note per folder", ""]
+    for folder in sorted(folder_notes):
+        names = folder_notes[folder]
+        label = "(root)" if folder == "." else folder
+        if folder in COUNT_ONLY:
+            L.append(f"### {label} ({len(names)}) — catatan harian, tidak didaftar")
+            L.append("")
+            continue
+        L.append(f"### {label} ({len(names)})")
+        shown = names[:MAX_LIST]
+        L.append(" · ".join(f"[[{n}]]" for n in shown)
+                 + (f" …+{len(names) - MAX_LIST}" if len(names) > MAX_LIST else ""))
+        L.append("")
+
+    stats = {"notes": len(v.notes), "links": total_links, "broken": len(broken),
+             "orphans": len(orphans), "embeds": embeds}
+    return "\n".join(L).rstrip() + "\n", stats
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Snapshot struktur + kesehatan tautan vault Obsidian.")
+    ap.add_argument("--vault", default=os.environ.get("OBSIDIAN_VAULT", DEFAULT_VAULT))
+    ap.add_argument("--out", default=DEFAULT_OUT, help="path relatif terhadap vault")
+    ap.add_argument("--check", action="store_true", help="exit 1 bila peta basi")
+    ap.add_argument("--stdout", action="store_true", help="print, jangan menulis")
+    args = ap.parse_args()
+
+    root = pathlib.Path(args.vault).expanduser()
+    if not (root / ".obsidian").is_dir():
+        print(f"error: bukan vault Obsidian: {root}", file=sys.stderr)
+        return 2
+    out_path = root / args.out
+
+    content, stats = build(root, out_path)
+    print(f"notes={stats['notes']} links={stats['links']} broken={stats['broken']} "
+          f"orphans={stats['orphans']}", file=sys.stderr)
+
+    if args.stdout:
+        sys.stdout.write(content)
+        return 0
+
+    old = out_path.read_text(errors="ignore") if out_path.exists() else ""
+    strip = lambda s: re.sub(r"^updated: .*$", "", s, count=1, flags=re.M)
+    if strip(old) == strip(content):
+        print("tidak ada perubahan; file tidak ditulis", file=sys.stderr)
+        return 0
+    if args.check:
+        print(f"BASI: {out_path} perlu diregenerasi", file=sys.stderr)
+        return 1
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_suffix(out_path.suffix + ".tmp")
+    tmp.write_text(content)
+    os.replace(tmp, out_path)
+    print(f"ditulis: {out_path}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

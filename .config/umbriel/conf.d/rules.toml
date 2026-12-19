@@ -1,0 +1,77 @@
+# ==============================================================================
+# Window Rules
+# ==============================================================================
+
+# Global defaults
+[[window_rule]]
+match.is_focused = false
+opacity = 0.84
+
+[[window_rule]]
+corner_radius = 5
+border_width = 2
+
+[[window_rule]]
+blur = true
+
+# [[window_rule]]
+# default_maximize = true
+
+# Disable default_maximize for specific apps
+[[window_rule]]
+match.app_id = "^(kitty|prism|dev.noctalia.Noctalia|dev.noctalia.UmbrielSharePicker|dev.noctalia.luciole-chooser|org.kde.kcalc|org.pulseaudio.pavucontrol|megasync)$"
+default_maximize = false
+
+[[window_rule]]
+match.app_id = "^(dev.zed.Zed)$"
+match.title = "^(Zed — Settings)$"
+default_maximize = false
+
+# Floating rules
+[[window_rule]]
+match.app_id = "^(org.kde.kcalc|org.pulseaudio.pavucontrol|megasync|dev.noctalia.luciole-chooser)$"
+default_floating = true
+default_floating_size_px = { width = 600, height = 450 }
+
+[[window_rule]]
+match.app_id = "^dev.zed.Zed$"
+match.title = "^Zed — Settings$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 700 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 700 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# PiP & Notifications
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# ==============================================================================
+# Layer Rules
+# ==============================================================================
+
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^"]*)$'
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = true

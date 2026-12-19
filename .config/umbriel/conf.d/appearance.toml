@@ -1,0 +1,40 @@
+[appearance.blur]
+radius = 3
+
+[animation.windows_drag]
+physics = true
+stiffness = 100.0
+damping = 10.5
+coupling = 500.0
+pointer_response = 2.0
+max_displacement_px = 200.0
+settle_after_pause_s = 0.25
+
+# [appearance.title_bar]
+# mode = "on"
+# height = 28
+# font = "sans 10"
+# title_align = "left"
+# button_position = "right"
+# buttons = ["minimize", "maximize", "close"]
+
+# [colors]
+# backdrop = "#000000FF"
+
+# [effects]
+# border = "pulse"
+# border_unfocused = true
+
+# [animation.windows_opacity]
+# enabled = true
+# curve = "spring:1,900"
+# duration_ms = 250
+
+# [animation.workspaces]
+# style = "reveal"
+# effect = "workspace_wipe"
+# duration_ms = 300
+# curve = "easeout"
+
+# [animation.dialogs]
+# dim = 0.3

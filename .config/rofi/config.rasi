@@ -1,2 +1,4 @@
 
-@theme "~/.config/rofi/themes/modern.rasi"
+//@theme "~/.config/rofi/themes/noctalia.rasi"
+
+@theme "/home/mrtuan/.config/rofi/themes/noctalia-mango.rasi"

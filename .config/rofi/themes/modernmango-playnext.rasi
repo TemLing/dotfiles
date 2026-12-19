@@ -1,0 +1,81 @@
+@import "noctalia.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @fg;
+    font: "JetBrainsMonoNL Nerd Font Propo 11";
+}
+
+window {
+    location: south;
+    anchor: south;
+
+    width: 100%;
+    height: 50px;
+
+    background-color: @bg;
+    border: 2px;
+    border-color: @border;
+    border-radius: 0px;
+    padding: 5px 10px;
+}
+
+mainbox {
+    orientation: horizontal;
+    children: [inputbar, listview];
+
+    spacing: 10px;
+    padding: 0;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    text-color: @fg;
+    border-radius: 0px;
+    padding: 8px 10px;
+
+    children: [prompt, entry];
+
+    expand: false;
+    width: 250px;
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @fg;
+    padding: 0 8px 0 0;
+    border-radius: 0;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+listview {
+    layout: horizontal;
+    lines: 20;
+    fixed-height: false;
+
+    expand: true;
+
+    spacing: 2px;
+    scrollbar: false;
+
+    padding: 0;
+    border: 0;
+}
+
+element {
+    border-radius: 0px;
+    padding: 6px 10px;
+}
+
+element selected {
+    background-color: @accent;
+}
+
+element-text selected {
+    text-color: @accent-fg;
+}
+

@@ -4,7 +4,7 @@
 (
     address: "127.0.0.1:6600",
     password: None,
-    theme:"matugen",
+    theme:"noctalia",
     cache_dir: "~/.cache/rmpc",
     lyrics_dir: "~/Music/Lyrics",
     enable_lyrics_index: true,
@@ -60,7 +60,7 @@
             "<Tab>":   NextTab,
             "<S-Tab>": PreviousTab,
             "1":       SwitchToTab("Queue"),
-	    "2":	SwitchToTab("Directories"),
+            "2":       SwitchToTab("Directories"),
             "3":       SwitchToTab("Playlists"),
             "4":       SwitchToTab("Artists"),
             "5":       SwitchToTab("Albums"),
@@ -101,6 +101,7 @@
             "<C-Down>":     PaneDown,
             "<C-Left>":     PaneLeft,
             "<C-Right>":     PaneRight,
+            "S":         Save(),
             "N":         PreviousResult,
             "a":         Add,
             "A":         AddAll,
@@ -124,7 +125,6 @@
         queue: {
             "D":       DeleteAll,
             "<CR>":    Play,
-            "<C-s>":   Save,
             "a":       AddToPlaylist,
             "d":       Delete,
             "C":       JumpToCurrent,

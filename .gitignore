@@ -1,0 +1,46 @@
+#MPD
+.config/mpd/database
+
+#fastfetch
+/config/fastfetch/config.jsonc
+
+# Matugen generated files
+.config/niri/matugen.kdl
+.config/kitty/matugen.conf
+.config/noctalia/colorschemes/matugen/matugen.json
+.config/noctalia/colors.json
+.config/btop/themes/matugen.theme
+.config/rmpc/matugen.ron
+.config/cava/themes/matugen
+.config/gtk-3.0/colors.css
+.config/gtk-4.0/colors.css
+
+# Noctalia generated files
+.config/niri/noctalia.kdl
+.config/rofi/noctalia.rasi
+.config/rofi/themes/noctalia.rasi
+.config/rofi/themes/colors-noctalia.rasi
+.config/rmpc/noctalia.ron
+.config/kitty/themes/noctalia.conf
+
+# Systemd enable symlinks
+.config/systemd/user/sockets.target.wants/
+
+# Noctalia generated umbriel files
+.config/umbriel/noctalia.toml
+.config/umbriel/outputs.toml
+.config/umbriel/conf.d/outputs.toml
+.config/umbriel/*.bak
+
+# Noctalia generated themes
+.config/yazi/flavors/noctalia.yazi/
+.config/zed/themes/noctalia.json
+
+# .local/bin: hanya script buatan sendiri yang di-track
+.local/bin/*
+!.local/bin/catatan
+!.local/bin/fetchlyric
+!.local/bin/fetch-lyrics
+!.local/bin/lyricheader
+!.local/bin/note-selector
+!.local/bin/vault-map
