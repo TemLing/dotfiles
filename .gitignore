@@ -39,8 +39,8 @@
 # .local/bin: hanya script buatan sendiri yang di-track
 .local/bin/*
 !.local/bin/catatan
-!.local/bin/fetchlyric.sh
-!.local/bin/fetch-lyrics.sh
-!.local/bin/lyricheader.sh
-!.local/bin/note-selector.sh
+!.local/bin/fetchlyric
+!.local/bin/fetch-lyrics
+!.local/bin/lyricheader
+!.local/bin/note-selector
 !.local/bin/vault-map
