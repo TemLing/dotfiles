@@ -22,3 +22,25 @@
 .config/rofi/themes/colors-noctalia.rasi
 .config/rmpc/noctalia.ron
 .config/kitty/themes/noctalia.conf
+
+# Systemd enable symlinks
+.config/systemd/user/sockets.target.wants/
+
+# Noctalia generated umbriel files
+.config/umbriel/noctalia.toml
+.config/umbriel/outputs.toml
+.config/umbriel/conf.d/outputs.toml
+.config/umbriel/*.bak
+
+# Noctalia generated themes
+.config/yazi/flavors/noctalia.yazi/
+.config/zed/themes/noctalia.json
+
+# .local/bin: hanya script buatan sendiri yang di-track
+.local/bin/*
+!.local/bin/catatan
+!.local/bin/fetchlyric.sh
+!.local/bin/fetch-lyrics.sh
+!.local/bin/lyricheader.sh
+!.local/bin/note-selector.sh
+!.local/bin/vault-map
