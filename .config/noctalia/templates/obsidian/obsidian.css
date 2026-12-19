@@ -24,9 +24,9 @@
   --text-on-accent-inverted:    {{colors.primary.default.hex}};
   --text-error:                 {{colors.error.default.hex}};
   --text-success:               {{colors.primary.default.hex}};
-  --text-selection:             {{colors.primary.default.hex | set_alpha 0.2}};
+  --text-selection:             {{colors.tertiary.default.rgba | set_alpha 0.25}};
   --text-accent:                {{colors.primary.default.hex}};
-  --text-highlight-bg:          {{colors.secondary_container.default.hex }};
+  --text-highlight-bg:          {{colors.secondary_container.default.rgba | set_alpha 0.5}};
 
   /* Interactive accent */
   --interactive-normal:         {{colors.surface_container.default.hex}};
@@ -294,4 +294,15 @@
 
   /* List markers */
   --list-marker-color:          {{colors.primary.light.hex | set_alpha 0.7}};
+}
+
+.theme-dark .cm-cursorLayer,
+.theme-dark .cm-focused .cm-fat-cursor {
+  mix-blend-mode: difference;
+}
+
+.theme-dark .cm-focused .cm-fat-cursor {
+  background-color: {{colors.primary.default.hex}} !important;
+  border: none !important;
+  opacity: 1 !important;
 }
