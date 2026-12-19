@@ -1,0 +1,22 @@
+[theme.templates.user.niri]
+input_path = "~/.config/noctalia-niri/noctalia/templates/niri/niri.kdl"
+output_path = "~/.config/niri/noctalia.kdl"
+
+[theme.templates.user.rmpc]
+input_path = "~/.config/noctalia-niri/noctalia/templates/rmpc/rmpc.ron"
+output_path = "~/.config/rmpc/noctalia.ron"
+
+[theme.templates.user.gtk4]
+input_path = "~/.config/noctalia-niri/noctalia/templates/gtk/gtk4.css"
+output_path = "$XDG_CONFIG_HOME/gtk-4.0/noctalia.css"
+post_hook = "bash ~/.config/noctalia-niri/noctalia/templates/gtk/apply.sh {{ mode }}"
+undo_hook = "bash ~/.config/noctalia-niri/noctalia/templates/gtk/undo-gtk4.sh"
+
+[theme.templates.user.kcolorscheme]
+input_path = "~/.config/noctalia-niri/noctalia/templates/kde/kcolorscheme.colors"
+output_path = "$XDG_DATA_HOME/color-schemes/noctalia.colors"
+post_action = "kde-color-scheme"
+
+[theme.templates.user.obsidian_extra]
+input_path = "~/.config/noctalia-niri/noctalia/templates/obsidian/obsidian.css"
+output_path = "~/Obsidian/My Vault ku/.obsidian/snippets/noctalia.css"
