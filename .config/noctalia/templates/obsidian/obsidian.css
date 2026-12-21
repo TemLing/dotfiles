@@ -306,3 +306,8 @@
   border: none !important;
   opacity: 1 !important;
 }
+
+.theme-dark button.mod-cta,
+.theme-dark .mod-cta {
+  color: {{colors.surface.default.hex}} !important;
+}
